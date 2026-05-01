@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>For My President ❤️</title>
+    <!-- Importing elegant cursive and serif fonts for a premium look -->
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Playfair+Display:ital,wght@0,500;1,600&display=swap" rel="stylesheet">
+    <style>
+        body, html {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            /* A richer, deeper romantic gradient */
+            background: linear-gradient(135deg, #0f0005 0%, #2b0015 50%, #1a0000 100%);
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #fff;
+            /* Prevents zooming and text selection on mobile */
+            user-select: none; 
+            -webkit-user-select: none;
+        }
+
+        /* The starting button - sized for easy tapping on phones */
+        #start-btn {
+            padding: 18px 45px;
+            font-size: 1.5rem;
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+            background: linear-gradient(45deg, #ff0844 0%, #ffb199 100%);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 0 25px rgba(255, 8, 68, 0.6);
+            transition: transform 0.3s, box-shadow 0.3s;
+            z-index: 100;
+            animation: pulse-btn 2s infinite;
+        }
+
+        @keyframes pulse-btn {
+            0% { transform: scale(1); box-shadow: 0 0 25px rgba(255, 8, 68, 0.6); }
+            50% { transform: scale(1.05); box-shadow: 0 0 40px rgba(255, 8, 68, 0.9); }
+            100% { transform: scale(1); box-shadow: 0 0 25px rgba(255, 8, 68, 0.6); }
+        }
+
+        /* The message box */
+        #content {
+            display: none;
+            text-align: center;
+            z-index: 10;
+            background: rgba(20, 0, 5, 0.6);
+            padding: 40px 30px;
+            border-radius: 25px;
+            box-shadow: 0 0 50px rgba(255, 8, 68, 0.3);
+            backdrop-filter: blur(10px);
+            max-width: 85%;
+            border: 1px solid rgba(255, 177, 153, 0.2);
+            animation: fadeIn 2s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        h1 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 4.5rem;
+            margin: 0 0 15px 0;
+            background: -webkit-linear-gradient(#ffb199, #ff0844);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            filter: drop-shadow(0 0 10px rgba(255, 8, 68, 0.4));
+        }
+
+        p {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.3rem;
+            line-height: 1.7;
+            color: #ffe6eb;
+            margin-bottom: 20px;
+            text-shadow: 1px 1px 3px #000;
+        }
+
+        .highlight {
+            font-family: 'Dancing Script', cursive;
+            font-size: 2.2rem;
+            color: #ffb199;
+            display: block;
+            margin: 15px 0;
+            text-shadow: 0 0 15px rgba(255, 177, 153, 0.6);
+        }
+
+        .signature {
+            font-style: italic;
+            font-size: 1.1rem;
+            margin-top: 30px;
+            color: #ffb199;
+            border-top: 1px solid rgba(255, 177, 153, 0.3);
+            padding-top: 15px;
+            display: inline-block;
+        }
+
+        /* Mobile Responsiveness */
+        @media (max-width: 600px) {
+            h1 { font-size: 3.2rem; }
+            p { font-size: 1.1rem; }
+            .highlight { font-size: 1.8rem; }
+            #content { padding: 30px 20px; }
+            #start-btn { font-size: 1.2rem; padding: 15px 35px; }
+        }
+
+        /* The floating hearts */
+        .heart {
+            position: absolute;
+            bottom: -50px;
+            filter: drop-shadow(0 0 8px rgba(255, 8, 68, 0.8));
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(0) rotate(0deg) scale(1); opacity: 1; }
+            100% { transform: translateY(-120vh) rotate(360deg) scale(1.5); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- The Start Button (Designed for touch screens and clicks) -->
+    <button id="start-btn">Tap to open my heart ❤️</button>
+
+    <!-- The Romantic Message -->
+    <div id="content">
+        <h1>To My Everything</h1>
+        <p>You mean the absolute world to me. In my eyes, and in my heart...</p>
+        <span class="highlight">My gf is my president.</span>
+        <p>Our shared love gives me so much strength and emotional security.<br>It is the foundation we build upon, and the reason we grow so beautifully together.</p>
+        <div class="signature">by dhaw with all love ❤️</div>
+    </div>
+
+    <!-- The Music Player -->
+    <!-- IMPORTANT: Put your MP3 in the same folder and name it exactly "your-song.mp3" -->
+    <audio id="bg-music" loop>
+        <source src="your-song.mp3" type="audio/mpeg">
+    </audio>
+
+    <script>
+        const startBtn = document.getElementById('start-btn');
+        const content = document.getElementById('content');
+        const music = document.getElementById('bg-music');
+
+        // Added both 'click' and 'touchstart' so it works instantly on iPhones/Androids
+        const startExperience = function(e) {
+            e.preventDefault(); // Prevents double-firing on some touch screens
+            
+            // 1. Play the music (Browsers require user interaction to play audio)
+            music.volume = 0.6; 
+            music.play().catch(err => console.log("Audio failed to play. Check your-song.mp3", err));
+            
+            // 2. Hide button, show message
+            startBtn.style.display = 'none';
+            content.style.display = 'block';
+            
+            // 3. Start raining hearts
+            const heartEmojis = ['❤️', '💖', '✨', '💕']; // Mixed shapes for better visuals
+            
+            setInterval(() => {
+                const heart = document.createElement('div');
+                heart.classList.add('heart');
+                
+                // Pick a random emoji from the list above
+                heart.innerHTML = heartEmojis[Math.floor(Math.random() * heartEmojis.length)];
+                
+                // Random position, size, and speed
+                heart.style.left = Math.random() * 100 + 'vw';
+                const size = Math.random() * 2 + 1; 
+                heart.style.fontSize = size + 'rem';
+                
+                const duration = Math.random() * 6 + 4; // 4 to 10 seconds
+                heart.style.animation = `floatUp ${duration}s linear forwards`;
+                
+                document.body.appendChild(heart);
+
+                // Clean up memory
+                setTimeout(() => { heart.remove(); }, duration * 1000);
+            }, 200); // New heart every 200ms
+        };
+
+        startBtn.addEventListener('click', startExperience);
+        startBtn.addEventListener('touchstart', startExperience, {passive: false});
+    </script>
+</body>
+</html>
